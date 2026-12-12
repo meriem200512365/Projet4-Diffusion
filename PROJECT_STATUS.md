@@ -12,11 +12,13 @@ Date: 2026-12-12
 - Benchmarks DDPM/DDIM réalisés sur Colab (GPU T4, batch 8, cinq répétitions): DDPM 100 pas 0.744 s/lot; DDIM 100/50/20/10 pas: 0.759/0.482/0.147/0.072 s/lot.
 - Interface testée avec génération conditionnelle; images Fashion-MNIST 28×28 reconnaissables mais encore floues.
 - Correction locale de l'architecture U-Net pour compatibilité avec le checkpoint; chargement et génération DDIM testés sur CPU.
+- Tests unitaires locaux: 3 réussis sur CPU.
 
 ## En cours / à faire
 
-- Ajouter les captures/grilles générées et le CSV de benchmark aux résultats documentés.
-- Exécuter la suite complète de tests et vérifier DDPM localement.
+- Exécuter dans Colab le benchmark autonome du checkpoint final T=1000 (`notebooks/06_evaluation.ipynb`) et récupérer son CSV.
+- Ajouter les captures/grilles générées et le CSV T=1000 aux résultats documentés.
+- Vérifier DDPM localement sur GPU ou mesurer ses temps dans Colab.
 - Générer le rapport final illustré et les diapositives après obtention des résultats.
 - Publier/committer le contenu sur GitHub.
 
