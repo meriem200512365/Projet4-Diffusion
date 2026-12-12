@@ -1,0 +1,6 @@
+model_timesteps,method,steps,batch_size,repeats,device,guidance_scale,seconds_per_batch_median,seconds_per_image_median,peak_gpu_bytes
+1000,DDPM,1000,8,5,Tesla T4,1.5,8.101245,1.012656,45966336
+1000,DDIM,100,8,5,Tesla T4,1.5,0.757002,0.094625,45967872
+1000,DDIM,50,8,5,Tesla T4,1.5,0.387402,0.048425,45967360
+1000,DDIM,20,8,5,Tesla T4,1.5,0.189655,0.023707,45967360
+1000,DDIM,10,8,5,Tesla T4,1.5,0.097156,0.012145,45967360

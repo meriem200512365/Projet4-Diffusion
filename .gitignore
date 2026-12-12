@@ -8,7 +8,9 @@ data/
 results/generated_images/*
 results/graphs/*
 !results/generated_images/.gitkeep
+!results/generated_images/*.png
 !results/graphs/.gitkeep
+!results/graphs/*.png
 checkpoints/
 checkpoints_1000/
 .ipynb_checkpoints/

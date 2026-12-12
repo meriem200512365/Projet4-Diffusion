@@ -2,32 +2,38 @@
 
 Date: 2026-12-12
 
-## Terminé
+## Réalisé
 
-- Inspection du dossier local: il était vide et n'était pas un dépôt Git.
-- Lecture du cahier des charges fourni.
-- Première implémentation des modules, configuration, application, tests et parcours Colab.
-- U-Net conditionnel, DDPM/DDIM, entraînement Colab et interface Gradio réalisés.
-- Entraînement Colab observé jusqu'à l'époque 38, validation MSE 0.0305149; checkpoint sauvegardé sur Drive.
-- Benchmarks DDPM/DDIM réalisés sur Colab (GPU T4, batch 8, cinq répétitions): DDPM 100 pas 0.744 s/lot; DDIM 100/50/20/10 pas: 0.759/0.482/0.147/0.072 s/lot.
-- Interface testée avec génération conditionnelle; images Fashion-MNIST 28×28 reconnaissables mais encore floues.
-- Correction locale de l'architecture U-Net pour compatibilité avec le checkpoint; chargement et génération DDIM testés sur CPU.
-- Tests unitaires locaux: 3 réussis sur CPU.
+- Préparation Fashion-MNIST sur les classes T-shirt/top (0), Trouser (1) et Sneaker (7), avec normalisation [-1,1] et splits d'entraînement/validation/test séparés.
+- U-Net conditionnel entraîné dans Colab avec un calendrier de 1 000 timesteps. Le meilleur checkpoint observé a été sauvegardé à l'époque 38, avec une MSE de validation de 0.0305149.
+- Samplers DDPM et DDIM exécutés; interface Gradio testée. Les images 28×28 sont reconnaissables, avec un flou dû notamment à leur faible résolution.
+- Benchmark du checkpoint final sur Tesla T4, lot 8, guidance 1.5 et cinq répétitions: résultats enregistrés dans `results/metrics_1000_timesteps.csv`.
+- Tableau et notebook de graphiques disponibles dans `notebooks/07_report_results.ipynb`.
+- Corrections d'architecture et tests unitaires locaux: 3 tests réussis sur CPU.
+- Dépôt publié sur GitHub, branche `main`.
 
-## En cours / à faire
+## Résumé des mesures finales
 
-- Exécuter dans Colab le benchmark autonome du checkpoint final T=1000 (`notebooks/06_evaluation.ipynb`) et récupérer son CSV.
-- Ajouter les captures/grilles générées et le CSV T=1000 aux résultats documentés.
-- Vérifier DDPM localement sur GPU ou mesurer ses temps dans Colab.
-- Générer le rapport final illustré et les diapositives après obtention des résultats.
-- Publier/committer le contenu sur GitHub.
+| Méthode | Pas | Temps médian / lot de 8 | Temps / image |
+|---|---:|---:|---:|
+| DDPM | 1 000 | 8.101245 s | 1.012656 s |
+| DDIM | 100 | 0.757002 s | 0.094625 s |
+| DDIM | 50 | 0.387402 s | 0.048425 s |
+| DDIM | 20 | 0.189655 s | 0.023707 s |
+| DDIM | 10 | 0.097156 s | 0.012145 s |
 
-## Vérifications et blocages
+DDIM à 10 pas est environ 83.4 fois plus rapide que DDPM à 1 000 pas dans ce benchmark. Les temps dépendent du matériel et les images produites à chaque nombre de pas doivent être discutées séparément pour le compromis qualité/vitesse.
 
-- `git ls-remote` vers GitHub impossible: résolution de `github.com` indisponible dans cet environnement.
-- Exécution locale avec PyTorch CPU; le benchmark GPU et l'entraînement ont été réalisés par l'utilisatrice dans Colab.
-- GitHub n'est pas encore synchronisé; la publication nécessite un push authentifié.
+## Restant avant livraison universitaire finale
 
-## Intervention requise
+- Ajouter les grilles d'images finales DDPM/DDIM et les captures de l'interface dans les résultats.
+- Produire le rapport PDF illustré et le diaporama à partir des résultats mesurés.
+- Si la grille qualité DDIM 10/20/50/100 n'est pas déjà conservée, la générer avec le checkpoint final et l'ajouter au rapport.
 
-Publier le commit vers GitHub depuis un terminal authentifié. Les fichiers `.pt`, l'environnement `.venv` et le dataset sont exclus du dépôt.
+## Limites et précautions
+
+- Le benchmark T=100 antérieur est distinct; il ne doit pas être mélangé aux mesures T=1000.
+- Fashion-MNIST a une résolution native de 28×28. Les images générées restent petites et parfois floues.
+- Le benchmark GPU a été mesuré dans Colab (Tesla T4); l'environnement VS Code local est CPU et donnera d'autres durées.
+- Aucun FID n'est rapporté: une métrique adaptée à Fashion-MNIST 28×28 n'a pas été implémentée.
+- Les checkpoints et le dataset restent exclus de GitHub.
