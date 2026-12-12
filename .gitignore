@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+.pytest_cache/
+*.py[cod]
+*.pt
+*.pth
+data/
+results/generated_images/*
+results/graphs/*
+!results/generated_images/.gitkeep
+!results/graphs/.gitkeep
+checkpoints/
+checkpoints_1000/
+.ipynb_checkpoints/

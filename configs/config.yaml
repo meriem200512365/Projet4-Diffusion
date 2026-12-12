@@ -1,0 +1,26 @@
+seed: 42
+data:
+  root: ./data
+  classes: [0, 1, 7]
+  max_train_images: 20000
+  test_fraction: 0.1
+  image_size: 28
+  batch_size: 128
+  num_workers: 2
+model:
+  base_channels: 32
+  time_dim: 128
+  class_dropout: 0.1
+diffusion:
+  timesteps: 100
+  beta_start: 0.0001
+  beta_end: 0.02
+training:
+  epochs: 20
+  learning_rate: 0.0002
+  weight_decay: 0.00001
+  checkpoint_dir: ./checkpoints
+  drive_dir: /content/drive/MyDrive/Projet4-Diffusion
+sampling:
+  ddim_steps: [100, 50, 20, 10]
+  guidance_scale: 1.5
