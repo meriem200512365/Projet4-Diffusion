@@ -21,6 +21,8 @@ Installation : `pip install -r requirements.txt`. Pour un GPU local, installer l
 - `docs/`: architecture, expériences et notes de cours.
 - `results/`: mesures mesurées, tableaux et graphiques exportés.
 
+Pour reproduire la grille comparative de génération sur Colab, exécuter `notebooks/08_visual_comparison.ipynb` avec le checkpoint dans Google Drive.
+
 ## Expérience recommandée
 
 Le jeu filtré comprend jusqu'à 20 000 images d'entraînement équilibrées sur les classes 0, 1 et 7, avec un test distinct. Le réseau prédit le bruit et reçoit un embedding du timestep et de la classe. Classifier-free guidance est activée par abandon de condition pendant l'entraînement. Le benchmark final mesuré sur Tesla T4 compare DDPM à 1 000 pas et DDIM à 100, 50, 20 et 10 pas. Les résultats se trouvent dans `results/metrics_1000_timesteps.csv`; tableaux et figures sont dans `results/`.

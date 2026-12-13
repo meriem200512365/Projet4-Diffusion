@@ -9,6 +9,7 @@ results/generated_images/*
 results/graphs/*
 !results/generated_images/.gitkeep
 !results/generated_images/*.png
+!results/generated_images/*.csv
 !results/graphs/.gitkeep
 !results/graphs/*.png
 checkpoints/

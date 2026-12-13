@@ -12,6 +12,8 @@ Date: 2026-12-12
 - Corrections d'architecture et tests unitaires locaux: 3 tests réussis sur CPU.
 - Correction du chemin d'inférence local: réutilisation du suréchantillonnage appris du U-Net; l'ancien chemin local produisait des images presque toutes blanches.
 - Vérification locale après correction: génération Gradio DDIM 20 pas réussie sur CPU (lot 2) et grille sneaker sauvegardée dans `results/generated_images/local_ddim20_sneaker.png`.
+- Grille comparative finale produite: DDPM 1000 pas et DDIM 100/50/20/10 pas, quatre sneakers, même checkpoint et même graine; artefact `results/generated_images/comparison_grid_T1000_sneaker.png`.
+- Notebook reproductible pour générer la grille sur Colab: `notebooks/08_visual_comparison.ipynb`.
 - Dépôt publié sur GitHub, branche `main`.
 
 ## Résumé des mesures finales
@@ -28,7 +30,7 @@ DDIM à 10 pas est environ 83.4 fois plus rapide que DDPM à 1 000 pas dans ce b
 
 ## Restant avant livraison universitaire finale
 
-- Ajouter les grilles de comparaison finales DDPM/DDIM et les captures de l'interface dans les résultats.
+- Ajouter une capture de l'interface Gradio dans les résultats.
 - Produire le rapport PDF illustré et le diaporama à partir des résultats mesurés.
 - Si la grille qualité DDIM 10/20/50/100 n'est pas déjà conservée, la générer avec le checkpoint final et l'ajouter au rapport.
 
@@ -36,6 +38,7 @@ DDIM à 10 pas est environ 83.4 fois plus rapide que DDPM à 1 000 pas dans ce b
 
 - Le benchmark T=100 antérieur est distinct; il ne doit pas être mélangé aux mesures T=1000.
 - Fashion-MNIST a une résolution native de 28×28. Les images générées restent petites et parfois floues.
+- La grille incluse a été générée localement sur CPU pour la comparaison visuelle; les durées incluses à côté sont CPU et distinctes du benchmark Tesla T4.
 - Le benchmark GPU a été mesuré dans Colab (Tesla T4); l'environnement VS Code local est CPU et donnera d'autres durées.
 - Aucun FID n'est rapporté: une métrique adaptée à Fashion-MNIST 28×28 n'a pas été implémentée.
 - Les checkpoints et le dataset restent exclus de GitHub.
