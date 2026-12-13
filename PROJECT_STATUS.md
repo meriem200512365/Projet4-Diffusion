@@ -10,6 +10,8 @@ Date: 2026-12-12
 - Benchmark du checkpoint final sur Tesla T4, lot 8, guidance 1.5 et cinq répétitions: résultats enregistrés dans `results/metrics_1000_timesteps.csv`.
 - Tableau et notebook de graphiques disponibles dans `notebooks/07_report_results.ipynb`.
 - Corrections d'architecture et tests unitaires locaux: 3 tests réussis sur CPU.
+- Correction du chemin d'inférence local: réutilisation du suréchantillonnage appris du U-Net; l'ancien chemin local produisait des images presque toutes blanches.
+- Vérification locale après correction: génération Gradio DDIM 20 pas réussie sur CPU (lot 2) et grille sneaker sauvegardée dans `results/generated_images/local_ddim20_sneaker.png`.
 - Dépôt publié sur GitHub, branche `main`.
 
 ## Résumé des mesures finales
@@ -26,7 +28,7 @@ DDIM à 10 pas est environ 83.4 fois plus rapide que DDPM à 1 000 pas dans ce b
 
 ## Restant avant livraison universitaire finale
 
-- Ajouter les grilles d'images finales DDPM/DDIM et les captures de l'interface dans les résultats.
+- Ajouter les grilles de comparaison finales DDPM/DDIM et les captures de l'interface dans les résultats.
 - Produire le rapport PDF illustré et le diaporama à partir des résultats mesurés.
 - Si la grille qualité DDIM 10/20/50/100 n'est pas déjà conservée, la générer avec le checkpoint final et l'ajouter au rapport.
 

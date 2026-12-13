@@ -47,6 +47,6 @@ class UNet(nn.Module):
         x2 = self.down2(self.downsample1(x1), cond)
         h = self.mid2(self.mid1(self.downsample2(x2), cond), cond)
         h = self.up2(torch.cat([F.interpolate(h, size=x2.shape[-2:]), x2], dim=1), cond)
-        h = F.interpolate(h, size=x1.shape[-2:], mode="nearest")
+        h = self.upsample2(h)
         h = self.up1(torch.cat([h, x1], dim=1), cond)
         return self.out(h)
