@@ -10,7 +10,12 @@ from .utils import seed_everything, save_checkpoint
 def train(config_path="configs/config.yaml", drive_dir=None):
     with open(config_path,encoding="utf-8") as f: cfg=yaml.safe_load(f)
     seed_everything(cfg["seed"]); device=torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    train_loader,val_loader,_=make_loaders(**cfg["data"])
+    # The YAML may also document fields such as `classes` and `image_size`;
+    # only pass options supported by the DataLoader builder.
+    data_cfg = dict(cfg["data"])
+    data_cfg.pop("classes", None)
+    data_cfg.pop("image_size", None)
+    train_loader,val_loader,_=make_loaders(**data_cfg)
     model=UNet(base_channels=cfg["model"]["base_channels"],time_dim=cfg["model"]["time_dim"]).to(device)
     diffusion=Diffusion(**cfg["diffusion"],device=device)
     opt=torch.optim.AdamW(model.parameters(),lr=cfg["training"]["learning_rate"],weight_decay=cfg["training"]["weight_decay"])

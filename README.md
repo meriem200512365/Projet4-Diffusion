@@ -4,10 +4,10 @@ Implémentation pédagogique d'un DDPM compact sur trois classes Fashion-MNIST (
 
 ## Démarrage rapide dans Colab
 
-1. Ouvrir `notebooks/03_unet_training.ipynb` dans Colab, sélectionner **Runtime → Change runtime type → T4 GPU** si disponible.
-2. Cloner ce dépôt ou téléverser le projet, puis exécuter les cellules dans l'ordre indiqué par les notebooks.
-3. Monter Google Drive quand demandé. Les checkpoints et résultats y seront sauvegardés.
-4. Après entraînement, lancer `demo/app.py` avec `python demo/app.py --checkpoint /content/drive/MyDrive/Projet4-Diffusion/checkpoints/best.pt`.
+1. Ouvrir `notebooks/01_dataset_preparation.ipynb` dans Colab et sélectionner **Runtime → Change runtime type → T4 GPU** si disponible. Ce notebook est désormais le parcours intégré de bout en bout.
+2. Exécuter ses cellules dans l'ordre. Il clone le dépôt si nécessaire et monte Drive dans Colab.
+3. Le checkpoint entraîné est chargé par défaut. Pour entraîner à nouveau, activer explicitement `RUN_TRAINING = True` dans la cellule correspondante.
+4. Pour lancer l'application séparément, utiliser `demo/app.py` avec le chemin du checkpoint final `checkpoints_1000/best.pt`.
 
 Installation : `pip install -r requirements.txt`. Pour un GPU local, installer la variante PyTorch adaptée à l'environnement depuis le sélecteur officiel PyTorch.
 
