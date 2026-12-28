@@ -14,6 +14,7 @@ Date: 2026-12-12
 - Vérification locale après correction: génération Gradio DDIM 20 pas réussie sur CPU (lot 2) et grille sneaker sauvegardée dans `results/generated_images/local_ddim20_sneaker.png`.
 - Grille comparative finale produite: DDPM 1000 pas et DDIM 100/50/20/10 pas, quatre sneakers, même checkpoint et même graine; artefact `results/generated_images/comparison_grid_T1000_sneaker.png`.
 - Notebook reproductible pour générer la grille sur Colab: `notebooks/08_visual_comparison.ipynb`.
+- Support vidéo interactif en français, avec explication débutant, résultats réels, graphiques et grille de génération: `presentation/video_explicatif.html`.
 - Dépôt publié sur GitHub, branche `main`.
 
 ## Résumé des mesures finales
